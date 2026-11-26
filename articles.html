@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статті — ШІ-Лаб</title>
+<meta name="description" content="Статті гуртка «ШІ-Лаб»: серія з п’яти матеріалів про те, як з’явилися AI-асистенти.">
+<script>
+  /* Тема: збережений вибір або тема системи. До рендеру, щоб не блимало. */
+  (function () {
+    try {
+      var t = localStorage.getItem('shilab-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#list">Перейти до списку статей</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ШІ-Лаб — на головну"><b>&gt;_</b> ШІ-Лаб</a>
+    <nav class="nav" id="main-nav" aria-label="Головне меню">
+      <a href="programa.html">Заняття</a>
+      <a href="articles.html" aria-current="page">Статті</a>
+      <a href="#">Бібліотека промптів</a>
+      <a href="#">Словник</a>
+      <a href="#">Правила</a>
+      <a href="#">Про гурток</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Перемкнути тему">
+        <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Меню" aria-controls="main-nav" aria-expanded="false">
+        <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="#">Увійти</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">&gt;_ статті</p>
+      <h1>Статті</h1>
+      <p class="lead">Матеріали для читання вдома й на заняттях. Зараз виходить серія «Як ШІ навчився розмовляти»: п’ять статей від першої ідеї до сучасних AI-асистентів.</p>
+    </div>
+  </section>
+
+  <section id="list" aria-labelledby="series-h" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">// серія · 1 із 5 опубліковано</p>
+      <h2 id="series-h" style="margin-bottom:24px">Як ШІ навчився розмовляти</h2>
+      <ol class="series">
+        <li class="reveal">
+          <span class="num">01</span>
+          <div class="meta"><span class="pill">НОВЕ</span><span>листопад 2026</span><span>≈ 4 хв читання</span></div>
+          <h2><a href="article-1.html">Чи може машина розмовляти? Від тесту Тюрінга до першого чат-бота</a></h2>
+          <p>Гра в імітацію Алана Тюрінга (1950), програма ELIZA (1966) і великі лабораторії ШІ 2010-х. А ще — чому навіть дати заснування компаній у різних джерелах не збігаються.</p>
+        </li>
+        <li class="soon reveal">
+          <span class="num">02</span>
+          <div class="meta"><span class="pill muted">скоро</span></div>
+          <h2>Як з’явився ChatGPT і чому про нього заговорили всі</h2>
+        </li>
+        <li class="soon reveal">
+          <span class="num">03</span>
+          <div class="meta"><span class="pill muted">скоро</span></div>
+          <h2>// тема уточнюється</h2>
+        </li>
+        <li class="soon reveal">
+          <span class="num">04</span>
+          <div class="meta"><span class="pill muted">скоро</span></div>
+          <h2>Як сучасні асистенти влаштовані всередині</h2>
+        </li>
+        <li class="soon reveal">
+          <span class="num">05</span>
+          <div class="meta"><span class="pill muted">скоро</span></div>
+          <h2>// тема уточнюється</h2>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="mono">&gt;_</span> ШІ-Лаб — гурток при [назва музею]</span>
+    <span>Шрифти: Unbounded, Montserrat, JetBrains Mono — SIL OFL 1.1</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

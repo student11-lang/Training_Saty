@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чи може машина розмовляти? — ШІ-Лаб</title>
+<meta name="description" content="Стаття 1 із 5: від тесту Тюрінга (1950) і програми ELIZA (1966) до великих лабораторій ШІ 2010-х.">
+<script>
+  /* Тема: збережений вибір або тема системи. До рендеру, щоб не блимало. */
+  (function () {
+    try {
+      var t = localStorage.getItem('shilab-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#article">Перейти до статті</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5v-2z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="ШІ-Лаб — на головну"><b>&gt;_</b> ШІ-Лаб</a>
+    <nav class="nav" id="main-nav" aria-label="Головне меню">
+      <a href="programa.html">Заняття</a>
+      <a href="articles.html" aria-current="page">Статті</a>
+      <a href="#">Бібліотека промптів</a>
+      <a href="#">Словник</a>
+      <a href="#">Правила</a>
+      <a href="#">Про гурток</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Перемкнути тему">
+        <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Меню" aria-controls="main-nav" aria-expanded="false">
+        <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <a class="btn btn-ghost btn-sm" href="#">Увійти</a>
+    </div>
+  </div>
+</header>
+
+<main id="article">
+  <div class="wrap">
+    <header class="art-head">
+      <p class="crumbs"><a href="articles.html">Статті</a> / серія «Як ШІ навчився розмовляти»</p>
+      <p class="kicker">// стаття 1 із 5</p>
+      <h1>Чи може машина розмовляти? Від тесту Тюрінга до першого чат-бота</h1>
+      <div class="art-meta">
+        <span><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Станом на листопад 2026 року</span>
+        <span><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>≈ 4 хв читання</span>
+        <span><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>1950 → 2015</span>
+      </div>
+    </header>
+
+    <div class="art-layout">
+      <article class="prose">
+        <p>Уяви: ввечері ти сидиш над домашкою з алгебри і пишеш у чат «Поясни, як розв’язати це рівняння». За кілька секунд приходить відповідь, спокійна й докладна, ніби тобі пише терплячий репетитор. Сьогодні так уміють AI-асистенти, тобто програми зі штучним інтелектом (ШІ), які відповідають на питання й допомагають із завданнями.</p>
+        <p>Здається, що все це з’явилося буквально вчора. Але сама ідея поговорити з комп’ютером набагато старша: їй понад 70 років. Розберімося, звідки вона взялася. Це перша з п’яти статей серії: тут ми почнемо з найпростішого, з самої ідеї, а до складніших речей дійдемо поступово.</p>
+
+        <h2 id="s-1950"><span class="sn">01</span><span>1950: гра в імітацію</span></h2>
+        <p>У жовтні 1950 року Алан Тюрінг опублікував статтю «Computing Machinery and Intelligence». Вона вийшла в науковому журналі <em>Mind</em>. Науковий журнал схожий на звичайний, тільки пишуть у нього дослідники, щоб розповісти колегам про свої ідеї та відкриття.</p>
+        <p>У цій статті Тюрінг запропонував «гру в імітацію». Слово «імітація» означає наслідування, вдавання. Коли однокласник на перерві так перекривляє вчителя фізики, що весь клас одразу впізнає, кого він показує, це теж імітація.</p>
+        <p>Згодом цю гру назвали на честь автора: <span class="term-def">тест Тюрінга</span>. Ти ще не раз почуєш цю назву в розмовах про ШІ. Найцікавіше тут дата. У 1950 році не було ні інтернету, ні смартфонів, ні чатів. А людина вже всерйоз думала про машини, з якими можна вести розмову.</p>
+
+        <h2 id="s-1966"><span class="sn">02</span><span>1966: програма ELIZA</span></h2>
+        <p>Наступна зупинка — січень 1966 року. Тоді Джозеф Вейценбаум описав програму ELIZA в журналі <em>Communications of the ACM</em>. Програма — це набір команд, за якими працює комп’ютер. Твоя гра на телефоні чи застосунок із розкладом уроків теж програми.</p>
+        <p>ELIZA стоїть у самому початку історії чат-ботів. <span class="term-def">Чат-бот</span> — це програма, з якою можна листуватися так, ніби по той бік екрана людина. Разом зі статтею Тюрінга ELIZA належить до передісторії сучасних AI-асистентів.</p>
+        <p>І тут варто зупинитися та подумати. Якщо програма відповідає тобі ввічливо й до речі, чи означає це, що вона справді розуміє твої слова? Чи вона лише вдало вдає співрозмовника, як однокласник, що вдає вчителя? Згадай, як буває на уроці: учень упевнено переказує параграф близько до тексту, але на запитання «А чому так?» відповісти не може. Звучить переконливо, а от чи є за цим розуміння — питання. Тримай його в голові: воно знадобиться тобі в усіх наступних статтях серії.</p>
+
+        <h2 id="s-labs"><span class="sn">03</span><span>Міст до сучасності: великі лабораторії</span></h2>
+        <p>Далі в історії великий стрибок. Справжній рух у бік сучасних асистентів почався у 2010-х, коли з’явилися великі лабораторії ШІ. Лабораторія тут означає не кабінет із пробірками, а команду дослідників, які створюють і вдосконалюють такі програми.</p>
+        <ul class="timeline">
+          <li><span class="y">2010</span><b>DeepMind.</b> Компанію заснували у Великій Британії.</li>
+          <li><span class="y">2011</span><b>Google Brain.</b> Дослідницький проєкт усередині Google.</li>
+          <li><span class="y">2015</span><b>OpenAI.</b> Саме ця організація згодом створить ChatGPT, але про це вже в наступній статті.</li>
+        </ul>
+
+        <aside class="callout" aria-labelledby="callout-h">
+          <p class="ttl" id="callout-h"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Джерела розходяться</p>
+          <p>Навіть роки заснування компаній, які здаються простими фактами, не завжди збігаються.</p>
+          <ul>
+            <li><strong>DeepMind.</strong> Вікіпедія, яка посилається на британський реєстр компаній, називає 2010 рік. А аналітичний блог Zacks на сайті Nasdaq пише про 2012-й.</li>
+            <li><strong>OpenAI.</strong> Тут є дві дати: 8 грудня 2015 року компанію зареєстрували, а 11 грудня про неї оголосили публічно. Обидві дати правильні, просто вони про різні події.</li>
+          </ul>
+          <p>Звідси корисна звичка: коли бачиш дату чи число, спитай себе, хто і як це порахував.</p>
+        </aside>
+
+        <h2 id="s-next"><span class="sn">04</span><span>Що далі</span></h2>
+        <p>Ідея Тюрінга, програма ELIZA і нові лабораторії стали фундаментом для того, що сталося пізніше. Між першою ідеєю і чат-ботом у твоєму телефоні пройшли десятиліття, і кожен крок у цій історії зробили конкретні люди та команди. У статті 2 ти дізнаєшся, як з’явився ChatGPT і чому про нього раптом заговорили всі. А як сучасні асистенти влаштовані всередині, розповімо у статті 4.</p>
+
+        <section class="quiz" id="s-quiz" aria-labelledby="quiz-h">
+          <p class="kicker">// самоперевірка</p>
+          <h2 id="quiz-h">Перевір себе</h2>
+          <ol>
+            <li>Як Алан Тюрінг назвав свою ідею, яку згодом почали називати тестом Тюрінга?</li>
+            <li>Чому в різних джерелах можна знайти дві різні дати заснування OpenAI, і чому обидві можуть бути правильними?</li>
+          </ol>
+        </section>
+
+        <div class="art-next">
+          <a class="btn btn-ghost" href="articles.html"><svg class="i" aria-hidden="true"><use href="#i-arrow-l"/></svg>Усі статті</a>
+        </div>
+
+        <section class="sources" id="s-sources" aria-labelledby="src-h">
+          <h2 id="src-h">Джерела</h2>
+          <ul>
+            <li>Turing A. <em>Computing Machinery and Intelligence</em> // <em>Mind</em>, т. 59, № 236, жовтень 1950 (бібліографічний запис журналу).</li>
+            <li>Weizenbaum J. Стаття про програму ELIZA // <em>Communications of the ACM</em>, т. 9, № 1, с. 36–45, січень 1966 (бібліографічні дані ACM).</li>
+            <li>Wikipedia — Google DeepMind — <a href="https://en.wikipedia.org/wiki/Google_DeepMind" rel="noopener">en.wikipedia.org/wiki/Google_DeepMind</a></li>
+            <li>Zacks, аналітичний блог на Nasdaq (рік заснування DeepMind). <span class="na">Посилання у звіті не наведено.</span></li>
+            <li>Wikipedia — Google Brain. <span class="na">Посилання у звіті не наведено.</span></li>
+            <li>TechCrunch (20.04.2023) — <a href="https://techcrunch.com/2023/04/20/google-consolidates-ai-research-divisions-into-google-deepmind/" rel="noopener">techcrunch.com/2023/04/20/google-consolidates-ai-research-divisions-into-google-deepmind/</a></li>
+            <li>Britannica Money — OpenAI — <a href="https://www.britannica.com/money/OpenAI" rel="noopener">britannica.com/money/OpenAI</a></li>
+            <li>Wikipedia — OpenAI — <a href="https://en.wikipedia.org/wiki/OpenAI" rel="noopener">en.wikipedia.org/wiki/OpenAI</a></li>
+            <li>MIT Technology Review (17.02.2020) — <a href="https://www.technologyreview.com/2020/02/17/844721/ai-openai-moonshot-elon-musk-sam-altman-greg-brockman-messy-secretive-reality/" rel="noopener">technologyreview.com/2020/02/17/844721/…</a></li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="aside-box" aria-label="Про статтю">
+        <div class="aside-card">
+          <p class="kicker">// серія</p>
+          <strong>Стаття 1 із 5</strong>
+          <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+          <p>Наступні статті з’являться в розділі <a href="articles.html">«Статті»</a>.</p>
+        </div>
+        <nav class="aside-card aside-toc" aria-label="Зміст статті">
+          <p class="kicker">// зміст</p>
+          <ol class="toc">
+            <li><a href="#s-1950">1950: гра в імітацію</a></li>
+            <li><a href="#s-1966">1966: програма ELIZA</a></li>
+            <li><a href="#s-labs">Великі лабораторії</a></li>
+            <li><a href="#s-next">Що далі</a></li>
+            <li><a href="#s-quiz">Перевір себе</a></li>
+            <li><a href="#s-sources">Джерела</a></li>
+          </ol>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="mono">&gt;_</span> ШІ-Лаб — гурток при [назва музею]</span>
+    <span>Шрифти: Unbounded, Montserrat, JetBrains Mono — SIL OFL 1.1</span>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
