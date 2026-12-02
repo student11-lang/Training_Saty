@@ -1,0 +1,41 @@
+# Файли, які не потрібні для роботи сайту «ШІ-Лаб».
+# Для сайту потрібні: *.html, css/, js/, fonts/ (разом із fonts/OFL.txt — цього вимагає ліцензія шрифтів).
+
+# --- Тестові та сторонні файли ---
+vidguk.txt
+test_*.md
+# Стара чернетка сторінки програми; на сайті використовується programa.html
+program.html
+
+# --- Внутрішні робочі документи (ТЗ, плани, звіти, хендофи) ---
+handoff.md
+plan-shi-lab.md
+research-report.md
+content-plan.md
+*.docx
+*.doc
+*.pdf
+
+# --- Паролі, ключі, налаштування з доступами ---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+wp-config.php
+.claude/settings.local.json
+
+# --- Службові файли систем і редакторів ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Інструменти розробки (на майбутнє, для WordPress) ---
+node_modules/
+.wp-env/
+*.log
